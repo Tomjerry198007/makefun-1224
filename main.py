@@ -1,18 +1,18 @@
-"""Suitcase line entry: writes the chosen sentence for the judges."""
+"""Cheeseburger recipe entry, kept to a single appetizing line."""
 
-from pathlib import Path
+import os
 
-LINE = (
-    "I left home at 18 kilos and came back at 23, half of it magnets; "
-    "I am still by the door, holding your dirty laundry hostage."
+RECIPE = (
+    "Toast a soft bun, smash a thin salted beef patty, melt American cheese on top, "
+    "add pickles, diced onion, ketchup and mustard, wrap it warm for one minute."
 )
 
 
-def deliver() -> None:
-    target = Path("/output/entry.txt")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(LINE + "\n", encoding="utf-8")
+def serve() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(RECIPE + "\n")
 
 
 if __name__ == "__main__":
-    deliver()
+    serve()
