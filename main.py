@@ -1,19 +1,15 @@
-"""Cat-on-shoes excuse for the morning standoff."""
+"""The fridge speaks at 2 AM, briefly and under bright light."""
 
-import pathlib
+from pathlib import Path
 
-TEXT = (
-    "Running late: my cat is asleep on both shoes, purring like a tiny landlord "
-    "who just raised the rent and dares me to move."
-)
+CONFESSION = "Midnight-you ate everything; 2 AM-me is just the lit crime scene."
 
 
-def emit() -> None:
-    folder = pathlib.Path("/output")
-    folder.mkdir(parents=True, exist_ok=True)
-    with (folder / "entry.txt").open("w", encoding="utf-8") as stream:
-        stream.write(TEXT + "\n")
+def confess() -> None:
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(CONFESSION + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    emit()
+    confess()
