@@ -1,18 +1,19 @@
-"""Late-again excuse, negotiated with the snooze button."""
+"""Cat-on-shoes excuse for the morning standoff."""
 
-from pathlib import Path
+import pathlib
 
-EXCUSE = (
-    "Sorry I'm late: my alarm went off, I negotiated snooze terms "
-    "like a union rep, and management lost."
+TEXT = (
+    "Running late: my cat is asleep on both shoes, purring like a tiny landlord "
+    "who just raised the rent and dares me to move."
 )
 
 
-def file_excuse() -> None:
-    destination = Path("/output")
-    destination.mkdir(parents=True, exist_ok=True)
-    (destination / "entry.txt").write_text(EXCUSE + "\n", encoding="utf-8")
+def emit() -> None:
+    folder = pathlib.Path("/output")
+    folder.mkdir(parents=True, exist_ok=True)
+    with (folder / "entry.txt").open("w", encoding="utf-8") as stream:
+        stream.write(TEXT + "\n")
 
 
 if __name__ == "__main__":
-    file_excuse()
+    emit()
