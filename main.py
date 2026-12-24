@@ -1,18 +1,18 @@
-"""Cheeseburger recipe entry, kept to a single appetizing line."""
+"""Late-again excuse, negotiated with the snooze button."""
 
-import os
+from pathlib import Path
 
-RECIPE = (
-    "Toast a soft bun, smash a thin salted beef patty, melt American cheese on top, "
-    "add pickles, diced onion, ketchup and mustard, wrap it warm for one minute."
+EXCUSE = (
+    "Sorry I'm late: my alarm went off, I negotiated snooze terms "
+    "like a union rep, and management lost."
 )
 
 
-def serve() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(RECIPE + "\n")
+def file_excuse() -> None:
+    destination = Path("/output")
+    destination.mkdir(parents=True, exist_ok=True)
+    (destination / "entry.txt").write_text(EXCUSE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    serve()
+    file_excuse()
